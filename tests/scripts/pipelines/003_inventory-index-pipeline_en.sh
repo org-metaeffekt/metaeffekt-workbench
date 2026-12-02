@@ -262,6 +262,7 @@ createVulnerabilityAssessmentDashboard() {
 
   CMD+=("-Denv.vulnerability.mirror.dir=$EXTERNAL_VULNERABILITY_MIRROR_DIR/.database")
   CMD+=("-Denv.vulnerability.assessment.api=A")
+  CMD+=("-X")
 
   pass_command_info_to_logger "create_vulnerability_assessment_dashboard"
 }
