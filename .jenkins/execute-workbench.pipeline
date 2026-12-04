@@ -148,7 +148,7 @@ def runWorkbenchProfile(String profile) {
                     '-DvulnerabilityMirrorDir=$(dirname $(pwd))/.vulnerability-mirror_gen7',
                     '-DvulnerabilityMirrorUrl=http://ae-scanner/mirror/index/ae-mirror-index_gen7.tar.gz',
                     '-DtermsMetadataPassword=EuBsVvcjIElWdXVVtHmPJdsE',
-                    '-DuserkeysFile=${project.basedir}/config/kosmos/kosmos.consumer.keys',
+                    '-DtermsMetadataUserkeysFile=${project.basedir}/config/kosmos/kosmos.consumer.keys',
                     '-DtermsMetadataSource=ae-kosmos',
                     '-DportfolioManagerToken=3e6c4faa-4dfc-4bae-b711-22225768274f',
                     '-DportfolioManagerClientKeystorePassword=client-TEST-ks-pw',
