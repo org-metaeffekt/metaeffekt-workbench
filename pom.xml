@@ -288,26 +288,49 @@
             <plugin>
                 <groupId>org.metaeffekt.kontinuum.runtime</groupId>
                 <artifactId>ae-kontinuum-runtime-execution</artifactId>
-                <version>HEAD-SNAPSHOT</version>
-                <configuration>
-                    <tmdPassword>${tmd.password}</tmdPassword>
-                    <tmdUserkeysFile>${project.basedir}/config/kosmos/kosmos.consumer.keys</tmdUserkeysFile>
-                    <artifactResolverConfigFile>${project.basedir}/config/resolver/artifact-resolver-config.yaml</artifactResolverConfigFile>
-                    <artifactResolverProxyFile>${project.basedir}/config/resolver/artifact-resolver-proxy.yaml</artifactResolverProxyFile>
-                    <scanPropertiesFile>${project.basedir}/config/scanner/scan-control.properties</scanPropertiesFile>
-                    <vulnerabilityMirrorDir>${vulnerability.mirror.dir}</vulnerabilityMirrorDir>
-                    <vulnerabilityMirrorUrl>${vulnerability.mirror.url}</vulnerabilityMirrorUrl>
-                    <workbenchDir>${project.basedir}</workbenchDir>
-                    <kontinuumDir>${ae.kontinuum.dir}</kontinuumDir>
-                    <executionEnvironment>UNIX</executionEnvironment>
+                <version>${ae.kontinuum.runtime.version}</version>
+                <executions>
+                    <execution>
+                        <id>generate-local-pipeline</id>
+                        <goals>
+                            <goal>generate-local-pipeline</goal>
+                        </goals>
+                        <configuration>
+                            <!-- Local-specific parameter -->
+                            <executionEnvironment>UNIX</executionEnvironment>
 
-                    <portfolioManagerClientKeystoreFile>config/portfolio/pm-client-TEST-keystore.p12</portfolioManagerClientKeystoreFile>
-                    <portfolioManagerClientTruststoreFile>config/portfolio/pm-client-TEST-truststore.p12</portfolioManagerClientTruststoreFile>
-                    <portfolioManagerClientKeystorePassword>${portfolio.manager.client.keystore.password}</portfolioManagerClientKeystorePassword>
-                    <portfolioManagerClientTruststorePassword>${portfolio.manager.client.truststore.password}</portfolioManagerClientTruststorePassword>
-                    <portfolioManagerToken>${portfolio.manager.token}</portfolioManagerToken>
-                    <portfolioManagerUrl>https://192.168.178.100:8444</portfolioManagerUrl>
-                </configuration>
+                            <!-- Common pipeline parameters -->
+                            <workbenchDir>${project.basedir}</workbenchDir>
+                            <kontinuumDir>${kontinuumDir}</kontinuumDir>
+                            <artifactResolverConfigFile>${project.basedir}/config/resolver/artifact-resolver-config.yaml</artifactResolverConfigFile>
+                            <artifactResolverProxyFile>${project.basedir}/config/resolver/artifact-resolver-proxy.yaml</artifactResolverProxyFile>
+                            <scanPropertiesFile>${project.basedir}/config/scanner/scan-control.properties</scanPropertiesFile>
+                            <vulnerabilityMirrorDir>${vulnerabilityMirrorDir}</vulnerabilityMirrorDir>
+                            <vulnerabilityMirrorUrl>${vulnerabilityMirrorUrl}</vulnerabilityMirrorUrl>
+
+                            <termsMetadataOptions>
+                                <password>${termsMetadataPassword}</password>
+                                <userkeysFile>${termsMetadataUserkeysFile}</userkeysFile>
+                                <source>${termsMetadataSource}</source>
+                            </termsMetadataOptions>
+
+                            <portfolioManagerOptions>
+                                <portfolioManagerUrl>https://192.168.178.100:8444</portfolioManagerUrl>
+                                <token>${portfolioManagerToken}</token>
+                                <portfolioManagerClientKeystoreFile>config/portfolio/pm-client-TEST-keystore.p12</portfolioManagerClientKeystoreFile>
+                                <portfolioManagerClientTruststoreFile>config/portfolio/pm-client-TEST-truststore.p12</portfolioManagerClientTruststoreFile>
+                                <clientKeystorePassword>${portfolioManagerClientKeystorePassword}</clientKeystorePassword>
+                                <clientTruststorePassword>${portfolioManagerClientTruststorePassword}</clientTruststorePassword>
+                            </portfolioManagerOptions>
+
+                            <overwriteOptions>
+                                <forceDisablePortfolioManager>false</forceDisablePortfolioManager>
+                                <forceEnableLocalResolve>false</forceEnableLocalResolve>
+                                <forceEnableLocalScan>false</forceEnableLocalScan>
+                            </overwriteOptions>
+                        </configuration>
+                    </execution>
+                </executions>
             </plugin>
             <plugin>
                 <groupId>org.codehaus.mojo</groupId>
