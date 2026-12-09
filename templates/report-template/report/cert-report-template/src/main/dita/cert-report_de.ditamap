@@ -31,7 +31,7 @@
     <chapter href="cert-report/gen/parts/${part.vulnerability.report.identifier}/tpc_inventory-cert.dita" />
 
     <!-- periodic -->
-    <chapter href="cert-report/gen/parts/${part.vulnerability.statistics.report.identifier}/tpc_vulnerability-overview.dita" >
+    <chapter href="cert-report/gen/parts/${part.vulnerability.statistics.report.periodic.identifier}/tpc_vulnerability-overview.dita" >
 
         <!-- details -->
         <topicref href="cert-report/gen/parts/${part.vulnerability.report.identifier}/tpc_inventory-vulnerability-report.dita" />
@@ -42,7 +42,7 @@
 
 	<appendix href="cert-report/static/de/appendix.dita" >
 		<!-- overall -->
-		<topicref href="cert-report/gen/parts/${part.vulnerability.statistics.report.all.identifier}/tpc_vulnerability-overview.dita" />
+		<topicref href="cert-report/gen/parts/${part.vulnerability.statistics.report.periodic-overall.identifier}/tpc_vulnerability-overview.dita" />
 	</appendix>
 
     <backmatter>
