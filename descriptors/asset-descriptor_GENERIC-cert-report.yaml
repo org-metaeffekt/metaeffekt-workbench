@@ -53,9 +53,11 @@ documents:
 
       "context":
         type: CONTEXT
+        preset: "periodic"
 
       "purpose":
         type: PURPOSE
+        preset: "periodic"
         inventories:
           - inventoryRef: "cert-advisory-inventory"
             assetName: "${product.name}"
@@ -63,6 +65,7 @@ documents:
 
       "statistics-report":
         type: VULNERABILITY_STATISTICS_REPORT
+        preset: "periodic"
         params:
           securityPolicyActiveIds: "cert_configuration"
           filterAdvisorySummary: "true"
@@ -84,9 +87,9 @@ documents:
 
       "statistics-all-report":
         type: VULNERABILITY_STATISTICS_REPORT
+        preset: "periodic-overall"
         params:
           securityPolicyActiveIds: "cert_configuration"
-          statisticsReportAll: "true"
         inventories:
           - inventoryRef: "merged-inventory"
             assetName: "${asset.name}"
