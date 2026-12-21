@@ -24,7 +24,7 @@ pipeline {
                 script {
                     // NOTE: clearWs is not applicable for multibranch/single pipeline shared configuration; delete specifically
 
-                    // sh 'rm -rf ../.vulnerability-mirror_gen7'
+                    // sh 'rm -rf ../.vulnerability-mirror_gen8'
 
                     sh 'rm -rf .metaeffekt-core'
                     sh 'rm -rf .metaeffekt-kontinuum'
@@ -145,8 +145,8 @@ def runWorkbenchProfile(String profile) {
                     "-P${profile}",
                     '-B clean install',
                     '-DkontinuumDir=$(pwd)/.metaeffekt-kontinuum',
-                    '-DvulnerabilityMirrorDir=$(dirname $(pwd))/.vulnerability-mirror_gen7',
-                    '-DvulnerabilityMirrorUrl=http://ae-scanner/mirror/index/ae-mirror-index_gen7.tar.gz',
+                    '-DvulnerabilityMirrorDir=$(dirname $(pwd))/.vulnerability-mirror_gen8',
+                    '-DvulnerabilityMirrorUrl=http://ae-scanner/mirror/index/ae-mirror-index_gen8.tar.gz',
                     '-DtermsMetadataPassword=EuBsVvcjIElWdXVVtHmPJdsE',
                     '-DtermsMetadataUserkeysFile=${project.basedir}/config/kosmos/kosmos.consumer.keys',
                     '-DtermsMetadataSource=ae-kosmos',

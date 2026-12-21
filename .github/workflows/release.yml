@@ -16,7 +16,7 @@ on:
         required: true
         type: string
 env:
-  MIRROR_URL: "https://metaeffekt.com/mirror/ae-vulnerability-mirror/ae-mirror-index_gen7-external.tar.gz"
+  MIRROR_URL: "https://metaeffekt.com/mirror/ae-vulnerability-mirror/ae-mirror-index_gen8-external.tar.gz"
 
 permissions:
   contents: write
